@@ -43,15 +43,16 @@ Post to `#pull-requests` with this template:
 [<repo>] <goal>
 ```
 
-For several PRs, list them under the first line, in merge order for a stack:
+For several PRs, list them under the first line, in merge order for a stack.
+They can be in different repos:
 
 ```
 :building_construction: New PRs have been submitted for review by <@U014KACFM6K>:
-- [github.com/<org>/<repo>/pull/<a>](<url>): <what this PR does>
-- [github.com/<org>/<repo>/pull/<b>](<url>): <what this PR does>
+- [<repo>#<a>](<url>) / <PR title>
+- [<repo>#<b>](<url>) / <PR title>
 
 :information_source: _What is the goal of these PRs?_
-[<repo>] <goal>
+<goal>
 ```
 
 Rules:
@@ -66,11 +67,15 @@ Rules:
 - The goal is one to three sentences on what the change does and why it
   matters. Write it for a reviewer who has not seen the PR. Leave out stacking
   notes, merge or deploy effects, test lists, and file inventories.
+- For several PRs, each list item is the PR's title, unchanged. The goal says
+  what the PRs have in common, with no `[<repo>]` prefix, for example:
+  "Flakiness fixes. Each removes a cause of flaky e2e, in the tests themselves
+  or upstream of them."
 - Link Slack context the user gives you, such as a failure report, inline in
   the goal.
 - Do not add a "Sent using Claude" line. luciebot is already a bot.
-- Run the goal and list items through the `10x-simpler-prose` and `unslop`
-  skills before posting.
+- Run the goal through the `10x-simpler-prose` and `unslop` skills before
+  posting.
 
 ## Other messages
 

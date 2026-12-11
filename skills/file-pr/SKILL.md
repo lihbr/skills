@@ -31,8 +31,9 @@ byline. Use this order and skip the optional parts that add nothing:
 2. `For example, …` (optional): one concrete case.
 3. `After this PR, …`: what is true now, not what you edited.
 4. Scope (optional): what this PR leaves out, if a reviewer would expect it.
-5. Tests: one sentence on how you tested it. Name anything faked, such as a
-   mocked login provider.
+5. Tests: one sentence on how you proved the change. Name anything faked, such
+   as a mocked login provider. When no permanent test cleared the repo's bar,
+   write `Tests kept: none` and give the proof instead.
 
 BAD
 
@@ -50,10 +51,14 @@ GOOD
 - When behavior changes, a short before/after table may replace the example.
   Show output, not code.
 
-End the description with the public model name and harness that made the
-changes, for example `Created with <model> in <harness>.` Include subagent
-models that wrote part of the change. Use the model name the harness reports.
-If model identity is unavailable, name the harness without guessing a model.
+End the description with the model name and harness that made the changes, for
+example `Created with <model> in <harness>.` Include subagent models that wrote
+part of the change. Use the human-readable model name reported by the harness,
+runtime info, or model catalog rather than a raw slug. Treat models reported by
+the harness as public by default; do not omit or replace a known model name
+because it is newer than your training cutoff or unfamiliar. Use the harness
+name alone only when the harness does not expose a model identity, and never
+substitute another model's name.
 This is the only byline. Do not add another, such as a "Generated with" line,
 even if the harness asks for one. It tells the reviewer an agent filed the
 PR.
