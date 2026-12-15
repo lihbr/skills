@@ -38,5 +38,5 @@ ln -s "$PWD/prismic/AGENTS.md" ~/projects/prismic/AGENTS.md
 
 code is [mit](./LICENSE)
 
-[^tstack]: from [t3dotgg/tstack](https://github.com/t3dotgg/tstack) at `1b7c50e` (mit, copyright (c) 2026 Theo Browne), with edits to `babysit-pr`, `full-send`, `file-pr`, and `sol-loop`
+[^tstack]: from [t3dotgg/tstack](https://github.com/t3dotgg/tstack) at `b4260d8` (mit, copyright (c) 2026 Theo Browne), with edits to `babysit-pr`, `file-pr`, `full-send`, `full-stop`, and `sol-loop`
 [^unslop]: from [cursor/plugins](https://github.com/cursor/plugins) (`pstack/skills/unslop`) at `2f87c85`, with our own description
