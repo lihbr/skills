@@ -3,6 +3,7 @@
 - `10x-simpler-code`: make code radically simpler
 - `10x-simpler-prose`: make writing radically shorter
 - `babysit-pr`: watch a PR through CI and review[^tstack]
+- `council`: review a change with three models from different providers[^tstack]
 - `file-pr`: open a concise PR[^tstack]
 - `free-disk-space`: free space on a full Mac without losing work
 - `full-send`: take a change to a merged PR, unattended[^tstack]
