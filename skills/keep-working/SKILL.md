@@ -33,8 +33,8 @@ come back.
    keep-working watchdog. Deadline <time>, stop at <n>%.
    Read <plan file> for the queue and the formula. Run <abs path>/usage-left.
    At or below <n>, or within 30 min of the deadline: stop (keep-working skill).
-   Queue empty and all work checked: stop under finish, add work that serves the goal under continue.
-   Then restart agents stuck for 30+ min and start the next item if a slot is free.
+   Check finished work. Queue empty and all work checked: under finish, stop. Under continue, add work that serves the goal.
+   If you didn't stop, restart agents stuck for 30+ min and start the next item if a slot is free.
    Commit. Log one line. Reply in one line.
    ```
 5. **Tell the user** the terms and the first items, and that the watchdog dies
