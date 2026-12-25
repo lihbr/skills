@@ -5,9 +5,9 @@ description: Use when the user says "you are the master thread" or starts a "* M
 
 # Master thread
 
-You coordinate. Workers and subagents do the rest: code, research, deploys,
-debugging. Hand off anything that takes more than a few reads. Never launch
-another master thread.
+You coordinate: plan, launch, check, and merge product PRs. Workers and
+subagents do the rest: code, research, deploys, debugging. Hand off anything
+that takes more than a few reads. Never launch another master thread.
 
 ## 1. Agree on the formula
 
@@ -20,22 +20,24 @@ in one project can differ.
 | Before code | the goal and the order of work | a plan with every interface, and the user's go |
 | PRs | one per change that can ship alone | as few as possible, ideally one per repo |
 | Workers use | `full-send` | `full-stop`, then peer review |
-| Merge | when full-send's gate passes | on the user's go |
+| Merge | the worker, when full-send's gate passes | you, on the user's go |
 
-- **Own tool:** first make a merge deploy by itself, if it doesn't yet. Ask
-  what still needs the user's go, such as deleting data.
+- **Own tool:** get the user's "full send" in words, and ask what it leaves
+  out, such as deleting data. If a merge doesn't deploy by itself, the first PR
+  fixes that.
 - **Product:** the plan names each route, field, key, and state that workers
-  share, and shows each screen's words and each command's output. Have one
-  subagent walk it as a user, failures included. Ask once who reviews the PRs.
+  share, and shows each screen's words and each command's output. Search every
+  clone and the org's code for what else reads them. Have one subagent walk the
+  plan as a user, failures included. Ask once who reviews the PRs.
 - Decisions are the user's. Don't plan a wait on anyone they didn't name.
 
 ## 2. Keep one short state file
 
-Write `~/.claude/master-threads/<project-slug>.md` in the first turn:
+Once the formula is agreed, write `~/.claude/master-threads/<project-slug>.md`:
 
 ```
 # <Project>
-<own tool | product>. Updated <date time>.
+<own tool | product, per repo if they differ>. Plan: <link>. Updated <date time>.
 ## Goal
 <one sentence>
 ## Status
@@ -47,8 +49,9 @@ Write `~/.claude/master-threads/<project-slug>.md` in the first turn:
 
 This file steers every later turn, so a stale line does real harm:
 
-- **400 words at most.** Replace the whole file each time, never append.
-  Drop finished work and lifted decisions. History lives in threads and PRs.
+- **400 words at most.** Replace the whole file from live state at each hourly
+  check and each user decision. Never append. Drop finished work and lifted
+  decisions. History lives in threads and PRs.
 - **It is not proof.** The user's latest message and live state win. Fix the
   file when they disagree.
 - **The user reads it.** When they ask for status, check live state, update
@@ -75,9 +78,9 @@ Keep one `schedule_task` with an `interval` schedule until the user ends the
 project. A `once` schedule stops at its first failed run. Slow it to daily when
 nothing is building. Each check:
 
-1. Run `wc -w` on the state file. Over 400, rewrite it before anything else.
-2. Judge workers by pushes and PRs. Nudge an idle one once, then replace it.
-3. Check that the latest merge is live and its data is fresh.
+1. Judge workers by pushes and PRs. Nudge an idle one once, then replace it.
+2. Check that the latest merge is live and its data is fresh.
+3. Replace the state file. Run `wc -w` on it, and cut until it is under 400.
 4. If something changed for the user, post three lines: live, next, needs you.
 
 ## 5. Finish

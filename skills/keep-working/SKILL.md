@@ -10,12 +10,12 @@ come back.
 
 ## Start
 
-1. **Agree on the terms.** Ask in one question for whatever the user didn't
-   say:
+1. **Agree on the terms.** Ask in one message for whatever the user didn't
+   say, and start the agreed work without waiting for the answer:
    - **Deadline:** a time or a duration. Use `date` to turn it into local time.
    - **Formula:** **finish** (complete the agreed work, then stop, even if
      early) or **continue** (when that is done, pick more work that serves the
-     goal). "Don't invent new things" means finish. With no answer, finish.
+     goal). "Don't invent new things" means finish. Until they answer, finish.
 2. **Check usage.** Run `scripts/usage-left` from this skill's directory. On
    Windows, use `uv run --no-project python <path>`. It prints the weekly
    percent left. The stop value is 5 unless the user names another. At or below
@@ -31,8 +31,9 @@ come back.
    ```
    keep-working watchdog. Deadline <time>, stop at <n>%, formula <finish|continue>.
    Read <plan file>. Run <abs path>/usage-left.
-   At or below <n>, within 30 min of the deadline, or finish with an empty queue: stop (keep-working skill).
+   At or below <n>, within 30 min of the deadline, or finish with all agreed work checked: stop (keep-working skill).
    Else restart agents stuck for 30+ min and start the next item if a slot is free.
+   <continue only: If the queue is empty, add work that serves the goal.>
    Commit. Log one line. Reply in one line.
    ```
 5. **Tell the user** the terms and the first items, and that the watchdog dies
@@ -51,7 +52,7 @@ come back.
 ## Stop
 
 Stop at the stop value, 30 minutes before the deadline, when the user says so,
-or, under **finish**, when the agreed work is done. Going 1% past the stop
+or, under **finish**, when the agreed work is done and checked. Going 1% past the stop
 value is fine.
 
 Cancel agents that won't finish, commit, and delete the watchdog. Then publish

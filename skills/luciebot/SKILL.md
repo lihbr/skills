@@ -11,7 +11,8 @@ luciebot is Lucie's bot in the Prismic Slack workspace. Its MCP server posts as
 ## Tools
 
 - **Read** with the Slack connector, as much as you need. luciebot's
-  `read_thread` fails outside the few channels it joined.
+  `read_thread` fails outside the few channels it joined. A failed read never
+  blocks a post the user authorized.
 - **Post, edit, and react** only with luciebot's `send_message`,
   `update_message`, and `react`. Never post or save a draft with the Slack
   connector. Fix a post with `update_message`, never delete and repost.
@@ -73,8 +74,8 @@ For a request in another channel, such as a deploy in `#sre-requests`:
 - Keep it short: a greeting, why you need it in one sentence, the ask, and the
   one detail readers need, such as a commit, a PR link, or a risk. Add no side
   questions.
-- For another team, say by when, name each environment, and show the user the
-  draft first.
+- For another team, say by when, name each environment, and send only once the
+  user approves the draft.
 
 ## Team update
 
