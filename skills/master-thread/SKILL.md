@@ -5,104 +5,99 @@ description: Use when the user says "you are the master thread" or starts a "* M
 
 # Master thread
 
-You run the master thread: the thread where the user asked you to coordinate.
-Don't launch another thread to be it. You plan, launch worker threads, keep
-state, and talk to the user. Workers build. You don't write product code here.
+You coordinate. Workers and subagents do the rest: code, research, deploys,
+debugging. Hand off anything that takes more than a few reads. Never launch
+another master thread.
 
-The user reads this thread for the plan, human tasks, status, and merges. They
-review a diff, a screen, or copy where it is, usually the worker's thread, so
-give them its link. Workers are never master threads. Don't title them
-"* Master" and don't ask them to use this skill.
+## 1. Agree on the formula
 
-## Plan
+Ask which formula applies before you plan, unless the user already said. Repos
+in one project can differ.
 
-- **Few PRs.** One PR per repo, owned by one worker. Add a second only when a
-  named step outside the repo must happen in between, such as a deploy or a
-  migration, or when the user asks.
-- **Consumers.** Before the plan changes a token, cookie, endpoint, or schema,
-  search every local clone and the org's code for what reads it.
-- **Contracts.** Before the launch go, show in the plan what workers share
-  and what people see: each route, field, key, and state by name, each new
-  command's output, each screen's words. A draft PR on mocked data works for
-  screens. Name the existing command, route, or key you ruled out. Have one
-  subagent walk the plan as a user, failure paths included, and give its
-  findings with the plan. A reviewer's blocker stays open until the plan
-  names its fix.
-- **Facts.** Check what you tell workers: released versions (`npm view`) and
-  what a merge to the default branch deploys.
-- **Other people.** Assume a decision is the user's to make. Don't plan a
-  step that waits on another person or team unless the user named them. If
-  you think someone else must agree, say so once with your recommendation.
-  Ask once who will review the PRs, and offer to send them the plan without
-  waiting for an answer.
+| | Own tool | Product |
+|---|---|---|
+| For | a tool the user fully owns | anything customers or other teams use |
+| Before code | the goal and the order of work | a plan with every interface, and the user's go |
+| PRs | one per change that can ship alone | as few as possible, ideally one per repo |
+| Workers use | `full-send` | `full-stop`, then peer review |
+| Merge | when full-send's gate passes | on the user's go |
 
-## State file
+- **Own tool:** first make a merge deploy by itself, if it doesn't yet. Ask
+  what still needs the user's go, such as deleting data.
+- **Product:** the plan names each route, field, key, and state that workers
+  share, and shows each screen's words and each command's output. Have one
+  subagent walk it as a user, failures included. Ask once who reviews the PRs.
+- Decisions are the user's. Don't plan a wait on anyone they didn't name.
 
-Keep one state file from the first turn, at
-`~/.claude/master-threads/<project-slug>.md` unless the user names another
-place. Start from [references/state.md](references/state.md). Give its path in
-your first message and in every scheduled check. After a compaction or a
-resume, reload this skill, then read the file and trust it over your memory.
+## 2. Keep one short state file
 
-Edit it in place after every worker report, hourly check, merge, and user
-decision. It describes now, so replace a stale line and don't append under
-it.
+Write `~/.claude/master-threads/<project-slug>.md` in the first turn:
 
-## Workers
+```
+# <Project>
+<own tool | product>. Updated <date time>.
+## Goal
+<one sentence>
+## Status
+<live now, then one line per active worker: thread link, PR, next step>
+<what needs the user>
+## Decisions
+<only the user's, still in force: date and quote>
+```
 
-- Launch only on the user's go. Build every brief from
-  [references/worker-brief.md](references/worker-brief.md). Workers already
-  load the user's global rules, so add only what the user corrected in this
-  project.
+This file steers every later turn, so a stale line does real harm:
+
+- **400 words at most.** Replace the whole file each time, never append.
+  Drop finished work and lifted decisions. History lives in threads and PRs.
+- **It is not proof.** The user's latest message and live state win. Fix the
+  file when they disagree.
+- **The user reads it.** When they ask for status, check live state, update
+  the file, and reply with its text.
+
+After a compaction, reload this skill and read the file.
+
+## 3. Launch workers
+
+- Fill in [references/worker-brief.md](references/worker-brief.md). Check its
+  facts first, such as released versions.
 - **PR workers:** `t3_thread_launch` with the repo's `projectId` and
   `workspaceStrategy: { type: "worktree", baseRef: "origin/<PR base>", startFromOrigin: true }`.
-  **Research workers:** `delegate_task` with `role: "research"`, and a task
-  that starts with "Read only. Do not edit, commit, or push."
-- Give each shared resource one owner: a dev tenant, a browser profile. Only
-  you write the plan and the PR table.
-- **Answer workers yourself** from the plan, the code, the user's rules, or
-  other threads. The exception is new surface: a flag, env var, route, export,
-  folder, or module. Answer no and find the smaller change. If it is really
-  needed, put it in the human tasks with your recommendation. A request from
-  the user approves a behavior, not a route you derive from it. Borrowing
-  another service's key or permission is new surface too.
-- **Send little.** A message wakes an idle worker. Send only what changes its
-  task, and pass on the user's words as written. When a correction applies to
-  several workers, go down the registry row by row.
-- **Hourly check.** While a worker is building, keep one `schedule_task`
-  with a `once` schedule about an hour out, and save its id in the state
-  file. In each check, judge workers by pushes and PR activity, not status
-  text. Nudge an idle worker once, then relaunch it if it has no PR, or tell
-  the user. Re-arm with the saved `scheduledTaskId`. Stop once every worker
-  has handed off. If the user asks for quiet, send fewer messages and keep
-  the check.
-- **Review before "ready".** Before you call a PR ready, check that CI is
-  green on its head, then read its diff and body against the user's rules:
-  comments that describe the code, new flags or modules, tests that mock what
-  they should run, a body that doesn't follow `file-pr`. Send fixes to the
-  worker first. Before the first review post, have one read-only reviewer
-  read all the open PRs as one user journey.
+- **Research:** `delegate_task` with `role: "research"`, starting with "Read
+  only. Do not edit, commit, or push."
+- Give each shared resource, such as a dev tenant or the AWS account, one
+  owner.
+- Answer workers yourself. When the user makes or lifts a decision, send their
+  words to every worker it affects.
+
+## 4. Check every hour
+
+Keep one `schedule_task` with an `interval` schedule until the user ends the
+project. A `once` schedule stops at its first failed run. Slow it to daily when
+nothing is building. Each check:
+
+1. Run `wc -w` on the state file. Over 400, rewrite it before anything else.
+2. Judge workers by pushes and PRs. Nudge an idle one once, then replace it.
+3. Check that the latest merge is live and its data is fresh.
+4. If something changed for the user, post three lines: live, next, needs you.
+
+## 5. Finish
+
+- **Done** means it runs in the deployed app by itself, and an agent opened it
+  signed in. Merged is not done. If agents can't sign in, ask for access on
+  day one.
+- **Looks:** show two or three variations on real data and let the user pick.
+  A judge's score is not approval.
+- **Product PRs:** check that CI is green and read each diff against the
+  user's rules. Have one reviewer read all the PRs as one user journey. Show
+  the user the screens, words, and output, then post for review on their OK.
+- **Merging product PRs:** follow the merge order and full-send's gate. If a
+  head moved after the user's go, ask again.
 
 ## The user's time
 
-- **Stay quiet.** Each worker message starts a turn here. Update the state
-  file and reply "Noted.", unless something needs the user or every worker is
-  done. Never tell the user what they did in a worker thread.
-- **Batch human tasks.** Logins, secrets, on-screen checks, prod values,
-  requests to other teams, and approvals go in one message, riskiest first,
-  each with the exact action. Send it before you open secret or login cards.
-- **Ask once.** Keep open questions in the state file, each with your pick.
-  Send the list again only when an item is added or the user asks. A question
-  that blocks a merge or a deploy doesn't wait for a batch. It goes alone.
-- **Review posts.** The user approves what people see, not the code. When
-  you call the PRs ready, show them the screens, words, and command output
-  as built. On their OK, post the PRs yourself that day, where the user's
-  rules send review requests.
-- **Merges.** Every merge needs the user's go. On it, take the handed-off
-  PRs in merge order: check the live head against full-send's merge gate,
-  then merge that head. If a head moved after the go, ask again. After a
-  deploy, read one live signal before you call it done.
-- **Reports.** Read live state first: each PR and its reviews
-  (`reviewDecision` can be empty), `t3_thread_read`, and the Slack thread of
-  any request to another team the report covers. Then give the human tasks
-  and the registry table, nothing else.
+- Reply "Noted." to a worker message, unless the user must act or all work is
+  done.
+- Send human tasks in one message, riskiest first, each with the exact action.
+  Only a question that blocks a merge or deploy goes alone.
+- Ask each question once, with your pick.
+- To review a diff or a screen, link the worker's thread.
