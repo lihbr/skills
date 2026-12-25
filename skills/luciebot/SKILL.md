@@ -10,18 +10,15 @@ luciebot is Lucie's bot in the Prismic Slack workspace. Its MCP server posts as
 
 ## Tools
 
-- Search and read Slack with the Slack connector: channels, threads, users,
-  and recent posts. Use it freely for investigation and context.
-- Post, edit, and react only with luciebot's tools: `send_message`,
+- **Read** with the Slack connector, as much as you need. luciebot's
+  `read_thread` fails outside the few channels it joined. A failed read never
+  blocks a post the user authorized.
+- **Post, edit, and react** only with luciebot's `send_message`,
   `update_message`, and `react`. Never post or save a draft with the Slack
-  connector.
-- Do not use luciebot's `read_thread`. It fails outside the few channels
-  luciebot joined. Read with the Slack connector instead. For a post the user
-  authorized, use `send_message` even if a read failed.
-- To fix a post, use luciebot's `update_message` on the same `ts`. Do not
-  delete and repost.
-- Only post when the user asks, or when the user's CLAUDE.md says to post a
-  review request. Reply with the permalink that `send_message` returns.
+  connector. Fix a post with `update_message`, never delete and repost.
+- Post only when the user asks, or when their CLAUDE.md says to post a review
+  request. Run the text through `10x-simpler-prose` and `unslop` first. Reply
+  with the permalink.
 
 ## Known IDs
 
@@ -43,8 +40,7 @@ Post to `#pull-requests` with this template:
 [<repo>] <goal>
 ```
 
-For several PRs, list them under the first line, in merge order for a stack.
-They can be in different repos:
+For several PRs, in any repos, list them in merge order:
 
 ```
 :building_construction: New PRs have been submitted for review by <@U014KACFM6K>:
@@ -55,41 +51,31 @@ They can be in different repos:
 <goal>
 ```
 
-Rules:
-
-- **Always mention Lucie as the author (`<@U014KACFM6K>`).** This is the
-  channel's format, and it links the request to her. "Don't tag anyone" means
-  do not tag a reviewer. It never means to write "Lucie" as plain text.
-- Tag a reviewer only when the user names one. Post the tag as a thread reply
-  under the request, not in the request itself:
-  `<@reviewer> could you have a look? <one-line reason, if any>`.
-- If the user says they will tag someone, post only the request.
-- The goal is one to three sentences on what the change does and why it
-  matters. Write it for a reviewer who has not seen the PR. Leave out stacking
-  notes, merge or deploy effects, test lists, and file inventories.
-- For several PRs, each list item is the PR's title, unchanged. The goal says
-  what the PRs have in common, with no `[<repo>]` prefix, for example:
-  "Flakiness fixes. Each removes a cause of flaky e2e, in the tests themselves
-  or upstream of them."
-- Link Slack context the user gives you, such as a failure report, inline in
-  the goal.
-- Do not add a "Sent using Claude" line. luciebot is already a bot.
-- Run the goal through the `10x-simpler-prose` and `unslop` skills before
-  posting.
+- **Always mention Lucie as the author (`<@U014KACFM6K>`).** "Don't tag
+  anyone" means no reviewer. It never means plain-text "Lucie".
+- Tag a reviewer only when the user names one, in a thread reply:
+  `<@reviewer> could you have a look? <one-line reason, if any>`. If the user
+  will tag someone, post only the request.
+- The goal says what the change does and why it matters, in one to three
+  sentences, for a reviewer who has not seen the PR. Leave out stacking notes,
+  deploy effects, test lists, and file inventories. Link any Slack context the
+  user gave you.
+- For several PRs, keep each PR's title unchanged. The goal says what they have
+  in common, for example: "Flakiness fixes. Each removes a cause of flaky e2e,
+  in the tests themselves or upstream of them."
+- Do not add a "Sent using Claude" line.
 
 ## Other messages
 
 For a request in another channel, such as a deploy in `#sre-requests`:
 
-- Read the channel's purpose and a few recent posts with the Slack connector
-  first, and match how people write there.
-- Ask only for what the user asked for. Do not add side questions.
-- For a request to another team, show the user the draft when you ask to send
-  it. Say by when, and name each environment.
-- Keep it short: a greeting, why you need it in one sentence, the ask, and
-  the one detail readers need to act, such as a commit, a PR link, or a risk.
-- Run the draft through the `10x-simpler-prose` and `unslop` skills before
-  posting.
+- Read the channel's purpose and a few recent posts, and match how people
+  write there.
+- Keep it short: a greeting, why you need it in one sentence, the ask, and the
+  one detail readers need, such as a commit, a PR link, or a risk. Add no side
+  questions.
+- For another team, say by when, name each environment, and send only once the
+  user approves the draft.
 
 ## Team update
 
