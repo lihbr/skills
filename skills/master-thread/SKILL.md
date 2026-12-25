@@ -26,9 +26,10 @@ in one project can differ.
   out, such as deleting data. If a merge doesn't deploy by itself, the first PR
   fixes that.
 - **Product:** the plan names each route, field, key, and state that workers
-  share, and shows each screen's words and each command's output. Search every
-  clone and the org's code for what else reads them. Have one subagent walk the
-  plan as a user, failures included. Ask once who reviews the PRs.
+  share, and shows each screen's words and each command's output. Have one
+  subagent walk it as a user, failures included. Ask once who reviews the PRs.
+- Before a token, cookie, endpoint, or schema changes, search every clone and
+  the org's code for what reads it.
 - Decisions are the user's. Don't plan a wait on anyone they didn't name.
 
 ## 2. Keep one short state file

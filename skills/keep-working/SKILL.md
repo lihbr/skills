@@ -16,6 +16,7 @@ come back.
    - **Formula:** **finish** (complete the agreed work, then stop, even if
      early) or **continue** (when that is done, pick more work that serves the
      goal). "Don't invent new things" means finish. Until they answer, finish.
+     Put a late answer in the plan file.
 2. **Check usage.** Run `scripts/usage-left` from this skill's directory. On
    Windows, use `uv run --no-project python <path>`. It prints the weekly
    percent left. The stop value is 5 unless the user names another. At or below
@@ -29,11 +30,11 @@ come back.
    prompt must stand alone:
 
    ```
-   keep-working watchdog. Deadline <time>, stop at <n>%, formula <finish|continue>.
-   Read <plan file>. Run <abs path>/usage-left.
-   At or below <n>, within 30 min of the deadline, or finish with all agreed work checked: stop (keep-working skill).
+   keep-working watchdog. Deadline <time>, stop at <n>%.
+   Read <plan file> for the queue and the formula. Run <abs path>/usage-left.
+   At or below <n>, or within 30 min of the deadline: stop (keep-working skill).
+   Once all agreed work is checked: stop under finish, add work that serves the goal under continue.
    Else restart agents stuck for 30+ min and start the next item if a slot is free.
-   <continue only: If the queue is empty, add work that serves the goal.>
    Commit. Log one line. Reply in one line.
    ```
 5. **Tell the user** the terms and the first items, and that the watchdog dies
@@ -43,7 +44,8 @@ come back.
 
 - Run work in agents. Check each result, then start the next item.
 - Put questions under **For the user** and move on. Never wait.
-- Under **continue**, log why you added each new item.
+- Under **continue**, add items only once all agreed work is checked, and log
+  why.
 - Commit. Push, merge, or deploy only if the user said so.
 - Background commands die after 2 hours. Start servers the user will need with
   `nohup` or `Start-Process`, and log the PID and URL.
